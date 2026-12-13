@@ -57,6 +57,8 @@ namespace manokhin {
   }
 
   CompositeFigure & CompositeFigure::operator=(CompositeFigure && rhs) noexcept {
+    if (this == &rhs) return *this;
+
     CompositeFigure temp(std::move(rhs));
     std::swap(data_, temp.data_);
     std::swap(size_, temp.size_);
@@ -77,6 +79,58 @@ namespace manokhin {
     delete [] data_;
     data_ = temp;
     size_ = new_size;
+  }
+
+  void CompositeFigure::add(CompositeFigure const & rhs, const size_t pos) {
+    const size_t new_size = rhs.size() + size_;
+    Shape ** temp = new Shape * [new_size];
+    size_t p = 0;
+
+    for (size_t i = 0; i < pos; i++) temp[p++] = data_[i];
+
+    size_t j = 0;
+    try {
+      for (; j < rhs.size(); j++) temp[p++] = rhs.data_[j]->clone();
+    } catch (...) {
+      for (size_t i = pos; i < j + pos; i++) delete temp[i];
+      delete [] temp;
+      throw;
+    }
+
+    for (size_t i = pos; i < size_; i++) temp[p++] = data_[i];
+
+    delete [] data_;
+    data_ = temp;
+    size_ = new_size;
+  }
+
+  void CompositeFigure::add(CompositeFigure && rhs, const size_t pos) {
+    if (this == &rhs) return;
+
+    const size_t new_size = rhs.size() + size_;
+    Shape ** temp = new Shape * [new_size];
+    size_t p = 0;
+
+    for (size_t i = 0; i < pos; i++) temp[p++] = data_[i];
+    for (size_t i = 0; i < rhs.size(); i++) temp[p++] = rhs.data_[i];
+    for (size_t i = pos; i < size_; i++) temp[p++] = data_[i];
+
+    delete [] rhs.data_;
+    rhs.data_ = nullptr;
+    rhs.size_ = 0;
+
+    delete [] data_;
+    data_ = temp;
+    size_ = new_size;
+  }
+
+  CompositeFigure CompositeFigure::add(Shape * shp, const size_t pos) const {
+    CompositeFigure temp;
+    try {
+      temp.append()
+    } catch (...) {
+
+    }
   }
 
   void CompositeFigure::preappend(Shape * shp) {

@@ -20,8 +20,25 @@ namespace manokhin {
     CompositeFigure & operator=(CompositeFigure && ) noexcept;
 
     void add(Shape *, const size_t);
+    void add(CompositeFigure const &, const size_t);
+    void add(CompositeFigure &&, const size_t);
+    CompositeFigure add(Shape *, const size_t) const;
+    CompositeFigure add(CompositeFigure const &, const size_t) const;
+    CompositeFigure add(CompositeFigure &&, const size_t) const;
+
     void preappend(Shape *);
+    void preappend(CompositeFigure const &);
+    void preappend(CompositeFigure &&);
+    CompositeFigure preappend(Shape *) const;
+    CompositeFigure preappend(CompositeFigure const &) const;
+    CompositeFigure preappend(CompositeFigure &&) const;
+
     void append(Shape *);
+    void append(CompositeFigure const &);
+    void append(CompositeFigure &&);
+    CompositeFigure append(Shape *) const;
+    CompositeFigure append(CompositeFigure const &) const;
+    CompositeFigure append(CompositeFigure &&) const;
 
     Shape & at(const size_t);
     Shape const & at(const size_t) const;
