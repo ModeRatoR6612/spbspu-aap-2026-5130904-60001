@@ -127,7 +127,7 @@ namespace manokhin {
   CompositeFigure CompositeFigure::add(Shape * shp, const size_t pos) const {
     CompositeFigure temp;
     try {
-      temp.append()
+      temp.append();
     } catch (...) {
 
     }
