@@ -1,4 +1,6 @@
 #include "composite-figure-poly.hpp"
+#include "math_oper.hpp"
+#include <limits>
 
 namespace  manokhin {
   Shape * CompositeFigurePoly::clone() {
@@ -14,5 +16,34 @@ namespace  manokhin {
     return area;
   }
 
+  rectangle_t CompositeFigurePoly::getFrameRect() const {
+    Shape ** data = composite.data();
+    size_t size = composite.size();
 
+    double top_y = std::numeric_limits<double>::min();
+    double bottom_y = std::numeric_limits<double>::max();
+    double left_x = std::numeric_limits<double>::min();
+    double right_x = std::numeric_limits<double>::max();
+
+    for (size_t i = 0; i < size; i++) {
+      rectangle_t rect = data[i]->getFrameRect();
+
+      double rect_left_x = rect.pos.x - rect.width / 2;
+      double rect_right_x = rect.pos.x + rect.width / 2;
+      double rect_top_y = rect.pos.y + rect.height / 2;
+      double rect_bottom_y = rect.pos.y - rect.height / 2;
+
+      top_y = max(top_y, rect_top_y);
+      bottom_y = min(bottom_y, rect_bottom_y);
+      left_x = min(left_x, rect_left_x);
+      right_x = max(right_x, rect_right_x);
+    }
+
+    const point_t pos = {(right_x + left_x) / 2, (top_y + bottom_y) / 2};
+    return rectangle_t{right_x - left_x, top_y - bottom_y, pos};
+  }
+
+  void CompositeFigurePoly::move(point_t p) {
+
+  }
 }
