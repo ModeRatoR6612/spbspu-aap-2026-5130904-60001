@@ -1,10 +1,11 @@
 #include <iostream>
 
-#include "../P5-P6/composite-figure.hpp"
-#include "../P5-P6/shape_func.hpp"
+#include "../common/composite-figure.hpp"
+#include "../common/shape_func.hpp"
+#include "../common/composite-figure-poly.hpp"
 
 namespace manokhin {
-  constexpr size_t COMPOSITE_FIGURE_SIZE = 3;
+  constexpr size_t COMPOSITE_compos_figure_SIZE = 3;
   constexpr size_t POINTS_SIZE = 5;
   constexpr size_t WIDTH = 5;
   constexpr size_t HEIGHT = 2;
@@ -12,7 +13,7 @@ namespace manokhin {
 
 int main()
 {
-  manokhin::CompositeFigure figure;
+  manokhin::CompositeFigure compos_figure;
   manokhin::point_t points[manokhin::POINTS_SIZE] = {{1, 1}, {2, 2}, {3, 5}, {6, 7}, {0, -1}};
   manokhin::Shape * rect = nullptr;
   manokhin::Shape * polygon = nullptr;
@@ -20,15 +21,15 @@ int main()
 
   try {
     rect = new manokhin::Rectangle(manokhin::WIDTH, manokhin::HEIGHT, {1, 1});
-    figure.append(rect);
+    compos_figure.append(rect);
     rect = nullptr;
 
     polygon = new manokhin::Polygon(points, manokhin::POINTS_SIZE);
-    figure.preappend(polygon);
+    compos_figure.preappend(polygon);
     polygon = nullptr;
 
     regular = new manokhin::Regular({-1, -2}, 6, 2);
-    figure.add(regular, 1);
+    compos_figure.add(regular, 1);
     regular = nullptr;
   } catch (const std::bad_alloc &) {
     std::cerr << "Bad alloc";
@@ -38,7 +39,11 @@ int main()
     return 1;
   }
 
-  manokhin::print(std::cout, figure);
+  manokhin::CompositeFigurePoly poly_figure(compos_figure);
+
+  manokhin::CompositeFigure data = poly_figure.get();
+
+  manokhin::print(std::cout, data);
   std::cout << '\n';
 
   double x = 0.0, y = 0.0, k = 0.0;
@@ -54,7 +59,7 @@ int main()
   const manokhin::point_t p = {x, y};
 
   try {
-    manokhin::isotropScale(figure, p, k);
+    manokhin::isotropScale(data, p, k);
   }
   catch (const std::exception &e)
   {
@@ -65,7 +70,7 @@ int main()
     return 1;
   }
 
-  manokhin::print(std::cout, figure);
+  manokhin::print(std::cout, data);
 
   delete rect;
   delete polygon;

@@ -6,6 +6,8 @@
 namespace manokhin {
   class CompositeFigurePoly : public Shape {
   public:
+    CompositeFigurePoly(CompositeFigure composite);
+
     Shape * clone() override;
 
     double getArea() const override;
@@ -13,6 +15,8 @@ namespace manokhin {
     void move(point_t p) override;
     void move(double x, double y) override;
     void scale(double k) override;
+
+    CompositeFigure get() const noexcept;
   private:
     CompositeFigure composite;
   };

@@ -3,6 +3,10 @@
 #include <limits>
 
 namespace manokhin {
+  CompositeFigurePoly::CompositeFigurePoly(CompositeFigure composite):
+    composite(composite)
+  {}
+
   Shape * CompositeFigurePoly::clone() {
     return new CompositeFigurePoly(*this);
   }
@@ -73,5 +77,9 @@ namespace manokhin {
       data[i]->scale(k);
       data[i]->move(-k * (after.x - before.x), -k * (after.y - before.y));
     }
+  }
+
+  CompositeFigure CompositeFigurePoly::get() const noexcept {
+    return this->composite;
   }
 }
