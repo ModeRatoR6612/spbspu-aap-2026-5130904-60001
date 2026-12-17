@@ -2,7 +2,7 @@
 #include "math_oper.hpp"
 #include <limits>
 
-namespace  manokhin {
+namespace manokhin {
   Shape * CompositeFigurePoly::clone() {
     return new CompositeFigurePoly(*this);
   }
@@ -44,6 +44,34 @@ namespace  manokhin {
   }
 
   void CompositeFigurePoly::move(point_t p) {
+    Shape ** data = composite.data();
+    const size_t size = composite.size();
+    for (size_t i = 0; i < size; i++) {
+      data[i]->move(p);
+    }
+  }
 
+  void CompositeFigurePoly::move(double x, double y) {
+    Shape ** data = composite.data();
+    const size_t size = composite.size();
+    for (size_t i = 0; i < size; i++) {
+      data[i]->move(x, y);
+    }
+  }
+
+  void CompositeFigurePoly::scale(double k) {
+    const size_t size = composite.size();
+    if (size == 0) return;
+
+    Shape ** data = composite.data();
+    const point_t center = getFrameRect().pos;
+
+    for (size_t i = 0; i < size; i++) {
+      const point_t before = data[i]->getFrameRect().pos;
+      data[i]->move(center);
+      const point_t after = data[i]->getFrameRect().pos;
+      data[i]->scale(k);
+      data[i]->move(-k * (after.x - before.x), -k * (after.y - before.y));
+    }
   }
 }
