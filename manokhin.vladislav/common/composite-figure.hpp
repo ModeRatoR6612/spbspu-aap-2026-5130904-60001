@@ -40,6 +40,37 @@ namespace manokhin {
     CompositeFigure append(CompositeFigure const &) const;
     CompositeFigure append(CompositeFigure &&) const;
 
+    size_t checkDublicates(const Shape * shp) const;
+    CompositeFigure checkDublicates(const CompositeFigure rhs, size_t & res) const;
+    size_t checkDublicates(CompositeFigure && rhs) const;
+
+    void merge(Shape *, size_t & res, const size_t pos);
+    void merge(CompositeFigure const &, size_t & res, const size_t pos);
+    void merge(CompositeFigure &&, size_t & res, const size_t pos);
+    void merge();
+    CompositeFigure merge(Shape *, size_t & res, const size_t pos) const;
+    CompositeFigure merge(CompositeFigure const &, size_t & res, const size_t pos) const;
+    CompositeFigure merge(CompositeFigure &&, size_t & res, const size_t pos) const;
+    CompositeFigure merge() const;
+
+    void premerge(Shape *, size_t & res);
+    void premerge(CompositeFigure const &, size_t & res);
+    void premerge(CompositeFigure &&, size_t & res);
+    void premerge();
+    CompositeFigure premerge(Shape *, size_t & res) const;
+    CompositeFigure premerge(CompositeFigure const &, size_t & res) const;
+    CompositeFigure premerge(CompositeFigure &&, size_t & res) const;
+    CompositeFigure premerge() const;
+
+    void mergeAt(Shape *, size_t & res);
+    void mergeAt(CompositeFigure const &, size_t & res);
+    void mergeAt(CompositeFigure &&, size_t & res);
+    void mergeAt();
+    CompositeFigure mergeAt(Shape *, size_t & res) const;
+    CompositeFigure mergeAt(CompositeFigure const &, size_t & res) const;
+    CompositeFigure mergeAt(CompositeFigure &&, size_t & res) const;
+    CompositeFigure mergeAt() const;
+
     Shape & at(const size_t);
     Shape const & at(const size_t) const;
     Shape & get(const size_t) noexcept;
