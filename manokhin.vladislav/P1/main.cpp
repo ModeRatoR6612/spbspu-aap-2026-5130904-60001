@@ -11,22 +11,13 @@ int main()
   while (std::cin >> far && far != 0) {
     if (prev == 0) {
       prev = far;
-      continue;
     }
     if (cur == 0) {
       cur = far;
-      continue;
     }
 
     grt_lss(prev, cur, far);
-
-    try {
-      loc_min(prev, cur, far);
-    } catch (...) {
-      std::cout << grt_lss() << '\n';
-      std::cerr << "Too short sequence";
-      return 2;
-    }
+    loc_min(prev, cur, far);
 
     prev = cur;
     cur = far;
@@ -37,8 +28,13 @@ int main()
     return 1;
   }
 
-  std::cout << grt_lss() << '\n';
-  std::cout << loc_min() << '\n';
+  try {
+    std::cout << grt_lss() << '\n';
+    std::cout << loc_min() << '\n';
+  } catch (const std::logic_error & e) {
+    std::cerr << e.what() << '\n';
+    return 2;
+  }
 
   return 0;
 }
