@@ -1,31 +1,26 @@
 #include <iostream>
+#include <stdexcept>
 #include "grt_lss.hpp"
 #include "loc_min.hpp"
+#include "interface.hpp"
 
 int main()
 {
   int prev = 0, cur = 0, far = 0;
   manokhin::LocMin loc_min;
   manokhin::GrtLss grt_lss;
+  manokhin::SeqCharacteristics * seq_ch[2] = {&loc_min, &grt_lss};
 
   while (std::cin >> far && far != 0) {
     if (prev == 0) {
       prev = far;
-      continue;
     }
     if (cur == 0) {
       cur = far;
-      continue;
     }
 
-    grt_lss(prev, cur, far);
-
-    try {
-      loc_min(prev, cur, far);
-    } catch (...) {
-      std::cout << grt_lss() << '\n';
-      std::cerr << "Too short sequence";
-      return 2;
+    for (auto * ch : seq_ch) {
+      (*ch)(prev, cur, far);
     }
 
     prev = cur;
@@ -37,8 +32,13 @@ int main()
     return 1;
   }
 
-  std::cout << grt_lss() << '\n';
-  std::cout << loc_min() << '\n';
+  try {
+    std::cout << (*seq_ch[1])() << '\n';
+    std::cout << (*seq_ch[0])() << '\n';
+  } catch (const std::logic_error & e) {
+    std::cerr << e.what() << '\n';
+    return 2;
+  }
 
   return 0;
 }

@@ -1,16 +1,17 @@
 #ifndef GRT_LSS_HPP
 #define GRT_LSS_HPP
 #include <cstddef>
+#include "interface.hpp"
 
 namespace manokhin {
-  struct GrtLss {
-    void operator()(int prev, int cur, int far) noexcept
+  struct GrtLss: SeqCharacteristics {
+    void operator()(int prev, int cur, int far) noexcept override
     {
       if (cur < prev && cur > far) {
         count_++;
       }
     }
-    size_t operator()() const noexcept
+    size_t operator()() const noexcept override
     {
       return count_;
     }
