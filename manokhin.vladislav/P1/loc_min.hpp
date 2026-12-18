@@ -1,6 +1,6 @@
 #ifndef LOC_MIN_HPP
 #define LOC_MIN_HPP
-#include <cstddef>
+#include <stdexcept>
 
 namespace manokhin {
   struct LocMin {
