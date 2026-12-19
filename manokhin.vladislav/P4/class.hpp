@@ -1,15 +1,24 @@
 #ifndef CLASS_HPP
 #define CLASS_HPP
-
+#include <cstdlib>
 #include <cstddef>
+#include <iosfwd>
+#include <new>
+
 namespace manokhin {
 
 }
 class String {
 public:
+  String(size_t size, size_t cap, char * data):
+    size_(size), cap_(cap), data_(data)
+  {}
+
   String(const String & rhs):
-    size_(rhs.size_), cap_(rhs.cap_), data_(new char[cap_])
+    size_(rhs.size_), cap_(rhs.cap_), data_(static_cast< char * >(malloc(cap_ * sizeof(char))))
   {
+    if (data_ == nullptr) throw std::bad_alloc();
+
     for (size_t i = 0; i < size_; i++) {
       data_[i] = rhs.data_[i];
     }
@@ -19,8 +28,9 @@ public:
     if (this == &rhs) return *this;
 
     if ( cap_ < rhs.cap_ ) {
-      char * temp = new char[rhs.cap_];
-      delete [] data_;
+      char * temp = static_cast< char * >(malloc(rhs.cap_ * sizeof(char)));
+      if (temp == nullptr) throw std::bad_alloc();
+      free(data_);
       data_ = temp;
     }
 
@@ -45,7 +55,7 @@ public:
   String & operator=(String && rhs) noexcept {
     if (this == &rhs) return *this;
 
-    delete [] data_;
+    free(data_);
     data_ = rhs.data_;
     size_ = rhs.size_;
     cap_  = rhs.cap_;
@@ -56,9 +66,57 @@ public:
     return *this;
   }
 
-  void add(size_t pos) {
-    if ( size_ + 1 > cap_ ) extend()
+  void add(const size_t pos, const size_t size, const char * str) {
+    char * temp = static_cast< char * >(malloc((cap_ + size) * sizeof(char)));
+    if (temp == nullptr) throw std::bad_alloc();
+
+    for (size_t i = 0; i < pos; i++) temp[i] = data_[i];
+    for (size_t i = 0; i < size; i++) temp[i + pos] = str[i];
+    for (size_t i = pos; i < size_; i++) temp[i + size] = data_[i];
+
+    free(data_);
+    data_ = temp;
+    cap_ += size;
+    size_ += size;
   }
+
+  String add(const size_t pos, const size_t size, const char * str) const {
+    char * new_data_ = static_cast< char * >(malloc((cap_ + size) * sizeof(char)));
+    if (new_data_ == nullptr) throw std::bad_alloc();
+
+    for (size_t i = 0; i < pos; i++) new_data_[i] = data_[i];
+    for (size_t i = 0; i < size; i++) new_data_[i + pos] = str[i];
+    for (size_t i = pos; i < size_; i++) new_data_[i + size] = data_[i];
+
+    return String(size_ + size, cap_ + size, new_data_);
+  }
+
+  void remove(const size_t pos) noexcept {
+    for (size_t i = pos; i + 1 < size_; i++) {
+      data_[i] = data_[i + 1];
+    }
+    size_--;
+  }
+
+  String remove(const size_t pos) const {
+    String new_str(*this);
+    new_str.remove(pos);
+    return new_str;
+  }
+
+  char get(const size_t pos) const noexcept {
+    return data_[pos];
+  }
+
+  char & operator[](const size_t pos) noexcept { return data_[pos]; }
+
+  char * data() const noexcept { return data_; }
+
+  size_t size() const noexcept { return size_; }
+  size_t cap() const noexcept { return cap_; }
+
+  friend std::istream & readStr(std::istream & input, String & str);
+
 private:
   size_t size_ = 0;
   size_t cap_ = 0;

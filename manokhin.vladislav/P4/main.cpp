@@ -1,5 +1,7 @@
 #include <iostream>
 
+#include "class.hpp"
+
 namespace manokhin {
   constexpr size_t INITIAL_SIZE = 1;
   constexpr int COEFFICIENT = 10;
@@ -28,17 +30,19 @@ namespace manokhin {
 
     while (input >> ch && ch != '\n') {
       if (size >= cap) {
-        try {
-          char *const new_str = extendStr(str, cap);
-          free(str);
-          str = new_str;
-        } catch (const std::bad_alloc &) {
-          throw;
-        }
+        char *const new_str = extendStr(str, cap);
+        free(str);
+        str = new_str;
       }
 
       str[size++] = ch;
     }
+    return input;
+  }
+
+  std::istream &readStr(std::istream &input, String & str) {
+    str.size_ = 0;
+    readStr(input, str.size_, str.data_, str.cap_);
     return input;
   }
 
