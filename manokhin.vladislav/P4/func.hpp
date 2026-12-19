@@ -4,11 +4,16 @@
 #include <iostream>
 
 namespace manokhin {
-  constexpr int COEFFICIENT = 10;
+  constexpr int COEFFICIENT = 2;
+  using isSepPs = bool(*)(char);
+
+  bool isSep(char const ch) {
+    return ch == ' ' || ch == '\t';
+  }
 
   char *extendStr(const char *str, size_t &size, const int k = COEFFICIENT)
   {
-    char *const new_str = static_cast< char * >(malloc((size + k) * sizeof(char)));
+    char *const new_str = static_cast< char * >(malloc((size * k) * sizeof(char)));
     if (new_str == nullptr) {
       std::cerr << "Bad alloc";
       throw std::bad_alloc();
@@ -20,6 +25,11 @@ namespace manokhin {
 
     size += k;
     return new_str;
+  }
+
+  String * extendArr(const String * arr[], size_t const size, const int k = COEFFICIENT) {
+    String * new_arr = static_cast< String * >(malloc((size * k) * sizeof(String)));
+    if (new_arr == nullptr) {}
   }
 
   std::istream &readStr(std::istream &input, size_t &size, char *&str, size_t &cap)
@@ -38,10 +48,16 @@ namespace manokhin {
     return input;
   }
 
-  std::istream &readStr(std::istream &input, String &str)
+  std::istream &readStr(std::istream &input, String * arr[], size_t const size, const isSepPs isSep)
   {
-    str.size_ = 0;
-    readStr(input, str.size_, str.data_, str.cap_);
+    char ch = 0;
+
+    while (input >> ch && ch != '\n') {
+      if (isSep(ch)) {
+
+      }
+    }
+
     return input;
   }
 
