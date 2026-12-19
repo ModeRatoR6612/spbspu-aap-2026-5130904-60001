@@ -3,11 +3,15 @@
 #include "class.hpp"
 #include "func.hpp"
 
+namespace manokhin {
+  constexpr short SIZE = 6;
+}
+
 int main()
 {
   const char arr[6] = {'a', 'b', 'c', '_', 'e', 'f'};
-  char *data = static_cast< char * >(malloc(6 * sizeof(char)));
-  for (int i = 0; i < 6; i++) {
+  char *const data = static_cast< char * >(malloc(manokhin::SIZE * sizeof(char)));
+  for (int i = 0; i < manokhin::SIZE; i++) {
     data[i] = arr[i];
   }
   const manokhin::String str2(6, 6, data);

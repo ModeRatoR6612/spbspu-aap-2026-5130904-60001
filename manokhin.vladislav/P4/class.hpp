@@ -44,7 +44,7 @@ namespace manokhin {
       }
 
       if (cap_ < rhs.cap_) {
-        char * temp = static_cast< char * >(malloc(rhs.cap_ * sizeof(char)));
+        char * const temp = static_cast< char * >(malloc(rhs.cap_ * sizeof(char)));
         if (temp == nullptr) {
           throw std::bad_alloc();
         }
@@ -91,7 +91,7 @@ namespace manokhin {
 
     void add(const size_t pos, const size_t size, const char * str)
     {
-      char * temp = static_cast< char * >(malloc((cap_ + size) * sizeof(char)));
+      char * const temp = static_cast< char * >(malloc((cap_ + size) * sizeof(char)));
       if (temp == nullptr) {
         throw std::bad_alloc();
       }
@@ -114,22 +114,22 @@ namespace manokhin {
 
     String add(const size_t pos, const size_t size, const char * str) const
     {
-      char * new_data_ = static_cast< char * >(malloc((cap_ + size) * sizeof(char)));
-      if (new_data_ == nullptr) {
+      char * const new_data = static_cast< char * >(malloc((cap_ + size) * sizeof(char)));
+      if (new_data == nullptr) {
         throw std::bad_alloc();
       }
 
       for (size_t i = 0; i < pos; i++) {
-        new_data_[i] = data_[i];
+        new_data[i] = data_[i];
       }
       for (size_t i = 0; i < size; i++) {
-        new_data_[i + pos] = str[i];
+        new_data[i + pos] = str[i];
       }
       for (size_t i = pos; i < size_; i++) {
-        new_data_[i + size] = data_[i];
+        new_data[i + size] = data_[i];
       }
 
-      return String(size_ + size, cap_ + size, new_data_);
+      return String(size_ + size, cap_ + size, new_data);
     }
 
     void remove(const size_t pos) noexcept
