@@ -42,4 +42,9 @@ namespace manokhin
     a *= k;
     apothem *= k;
   }
+
+  Shape * Regular::clone()
+  {
+    return new Regular(*this);
+  }
 }

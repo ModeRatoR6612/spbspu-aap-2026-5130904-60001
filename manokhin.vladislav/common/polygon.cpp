@@ -99,4 +99,9 @@ namespace manokhin
       vertices[i].y = center.y + k * (vertices[i].y - center.y);
     }
   }
+
+  Shape * Polygon::clone()
+  {
+    return new Polygon(*this);
+  }
 }
