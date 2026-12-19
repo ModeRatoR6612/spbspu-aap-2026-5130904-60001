@@ -38,7 +38,7 @@ namespace manokhin {
 
   String *extendArr(String *arr, size_t &cap, const int k = COEFFICIENT)
   {
-    size_t size = cap;
+    const size_t size = cap;
     if (cap == 0) {
       cap = 1;
     }
@@ -72,13 +72,13 @@ namespace manokhin {
     return input;
   }
 
-  std::istream &readStr(std::istream &input, String *&arr, size_t &size, size_t &cap, const isSepPs isSep)
+  std::istream &readStr(std::istream &input, String *&arr, size_t &size, size_t &cap, const isSepPs is_sep)
   {
     char ch = 0;
-    bool firstWord = true ? cap == size : false;
+    bool first_word = true ? cap == size : false;
 
     while (input >> ch && ch != '\n') {
-      if (isSep(ch) || firstWord) {
+      if (is_sep(ch) || first_word) {
         if (size >= cap) {
           String *const new_arr = extendArr(arr, cap);
           remove(size, arr);
@@ -87,9 +87,9 @@ namespace manokhin {
 
         new (&arr[size++]) String();
 
-        if (firstWord) {
+        if (first_word) {
           arr[size - 1].append(ch);
-          firstWord = false;
+          first_word = false;
         }
       } else {
         arr[size - 1].append(ch);
