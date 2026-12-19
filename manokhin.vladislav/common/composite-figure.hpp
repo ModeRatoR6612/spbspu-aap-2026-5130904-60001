@@ -1,5 +1,5 @@
-#ifndef COMPOSITE_FIGURE
-#define COMPOSITE_FIGURE
+#ifndef COMPOSITE_FIGURE_HPP
+#define COMPOSITE_FIGURE_HPP
 #include "base-types.hpp"
 #include "geo_figures.hpp"
 
