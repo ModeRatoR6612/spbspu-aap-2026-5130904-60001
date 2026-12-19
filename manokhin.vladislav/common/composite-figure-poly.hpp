@@ -20,7 +20,7 @@ namespace manokhin
 
     CompositeFigure get() const noexcept;
   private:
-    CompositeFigure composite;
+    CompositeFigure composite_;
   };
 }
 

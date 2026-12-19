@@ -106,7 +106,7 @@ namespace manokhin
   void CompositeFigure::add(CompositeFigure const &rhs, const size_t pos)
   {
     const size_t new_size = rhs.size() + size_;
-    Shape **temp = new Shape *[new_size];
+    Shape **const temp = new Shape *[new_size];
     size_t p = 0;
 
     for (size_t i = 0; i < pos; i++)
@@ -150,7 +150,7 @@ namespace manokhin
     }
 
     const size_t new_size = rhs.size() + size_;
-    Shape **temp = new Shape *[new_size];
+    Shape **const temp = new Shape *[new_size];
     size_t p = 0;
 
     for (size_t i = 0; i < pos; i++)

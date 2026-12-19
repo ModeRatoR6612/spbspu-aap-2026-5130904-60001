@@ -5,7 +5,7 @@
 namespace manokhin
 {
   CompositeFigurePoly::CompositeFigurePoly(CompositeFigure composite):
-    composite(composite)
+    composite_(composite)
   {}
 
   Shape * CompositeFigurePoly::clone()
@@ -15,9 +15,9 @@ namespace manokhin
 
   double CompositeFigurePoly::getArea() const
   {
-    Shape ** data = composite.data();
+    Shape ** const data = composite_.data();
     size_t area = 0;
-    for (size_t i = 0; i < composite.size(); i++)
+    for (size_t i = 0; i < composite_.size(); i++)
     {
       area += data[i]->getArea();
     }
@@ -26,8 +26,8 @@ namespace manokhin
 
   rectangle_t CompositeFigurePoly::getFrameRect() const
   {
-    Shape ** data = composite.data();
-    size_t size = composite.size();
+    Shape ** const data = composite_.data();
+    const size_t size = composite_.size();
 
     double top_y = std::numeric_limits< double >::min();
     double bottom_y = std::numeric_limits< double >::max();
@@ -36,12 +36,12 @@ namespace manokhin
 
     for (size_t i = 0; i < size; i++)
     {
-      rectangle_t rect = data[i]->getFrameRect();
+      rectangle_t const rect = data[i]->getFrameRect();
 
-      double rect_left_x = rect.pos.x - rect.width / 2;
-      double rect_right_x = rect.pos.x + rect.width / 2;
-      double rect_top_y = rect.pos.y + rect.height / 2;
-      double rect_bottom_y = rect.pos.y - rect.height / 2;
+      const double rect_left_x = rect.pos.x - rect.width / 2;
+      const double rect_right_x = rect.pos.x + rect.width / 2;
+      const double rect_top_y = rect.pos.y + rect.height / 2;
+      const double rect_bottom_y = rect.pos.y - rect.height / 2;
 
       top_y = max(top_y, rect_top_y);
       bottom_y = min(bottom_y, rect_bottom_y);
@@ -55,8 +55,8 @@ namespace manokhin
 
   void CompositeFigurePoly::move(point_t p)
   {
-    Shape ** data = composite.data();
-    const size_t size = composite.size();
+    Shape ** const data = composite_.data();
+    const size_t size = composite_.size();
     for (size_t i = 0; i < size; i++)
     {
       data[i]->move(p);
@@ -65,8 +65,8 @@ namespace manokhin
 
   void CompositeFigurePoly::move(double x, double y)
   {
-    Shape ** data = composite.data();
-    const size_t size = composite.size();
+    Shape ** const data = composite_.data();
+    const size_t size = composite_.size();
     for (size_t i = 0; i < size; i++)
     {
       data[i]->move(x, y);
@@ -75,13 +75,13 @@ namespace manokhin
 
   void CompositeFigurePoly::scale(double k)
   {
-    const size_t size = composite.size();
+    const size_t size = composite_.size();
     if (size == 0)
     {
       return;
     }
 
-    Shape ** data = composite.data();
+    Shape ** const data = composite_.data();
     const point_t center = getFrameRect().pos;
 
     for (size_t i = 0; i < size; i++)
@@ -96,6 +96,6 @@ namespace manokhin
 
   CompositeFigure CompositeFigurePoly::get() const noexcept
   {
-    return this->composite;
+    return this->composite_;
   }
 }

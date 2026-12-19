@@ -9,12 +9,16 @@ namespace manokhin {
   constexpr size_t POINTS_SIZE = 5;
   constexpr size_t WIDTH = 5;
   constexpr size_t HEIGHT = 2;
+  constexpr size_t SIX = 6;
+  constexpr size_t SEVEN = 7;
+  constexpr size_t FIVE = 5;
 }
 
 int main()
 {
   manokhin::CompositeFigure compos_figure;
-  manokhin::point_t points[manokhin::POINTS_SIZE] = {{1, 1}, {2, 2}, {3, 5}, {6, 7}, {0, -1}};
+  manokhin::point_t points[manokhin::POINTS_SIZE]
+      = {{1, 1}, {2, 2}, {3, manokhin::FIVE}, {manokhin::SIX, manokhin::SEVEN}, {0, -1}};
   manokhin::Shape *rect = nullptr;
   manokhin::Shape *polygon = nullptr;
   manokhin::Shape *regular = nullptr;
@@ -28,7 +32,7 @@ int main()
     compos_figure.preappend(polygon);
     polygon = nullptr;
 
-    regular = new manokhin::Regular({-1, -2}, 6, 2);
+    regular = new manokhin::Regular({-1, -2}, manokhin::SIX, 2);
     compos_figure.add(regular, 1);
     regular = nullptr;
   } catch (const std::bad_alloc &) {
@@ -39,7 +43,7 @@ int main()
     return 1;
   }
 
-  manokhin::CompositeFigurePoly poly_figure(compos_figure);
+  const manokhin::CompositeFigurePoly poly_figure(compos_figure);
 
   manokhin::CompositeFigure data = poly_figure.get();
 
