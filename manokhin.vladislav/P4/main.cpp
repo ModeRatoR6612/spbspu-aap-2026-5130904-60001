@@ -23,6 +23,7 @@ int main()
   try {
     manokhin::readStr(std::cin, str);
   } catch (const std::bad_alloc &) {
+    std::cerr << "Bad alloc";
     return 1;
   }
 
