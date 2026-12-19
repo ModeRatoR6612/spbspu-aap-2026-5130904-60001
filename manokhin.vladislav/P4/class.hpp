@@ -6,121 +6,177 @@
 #include <new>
 
 namespace manokhin {
+  class String {
+  public:
+    String() = default;
 
-}
-class String {
-public:
-  String(size_t size, size_t cap, char * data):
-    size_(size), cap_(cap), data_(data)
-  {}
-
-  String(const String & rhs):
-    size_(rhs.size_), cap_(rhs.cap_), data_(static_cast< char * >(malloc(cap_ * sizeof(char))))
-  {
-    if (data_ == nullptr) throw std::bad_alloc();
-
-    for (size_t i = 0; i < size_; i++) {
-      data_[i] = rhs.data_[i];
+    ~String()
+    {
+      if (data_ != nullptr) {
+        free(data_);
+      }
     }
-  }
 
-  String & operator=(const String & rhs) {
-    if (this == &rhs) return *this;
+    String(size_t size, size_t cap, char * data):
+      size_(size),
+      cap_(cap),
+      data_(data)
+    {}
 
-    if ( cap_ < rhs.cap_ ) {
-      char * temp = static_cast< char * >(malloc(rhs.cap_ * sizeof(char)));
-      if (temp == nullptr) throw std::bad_alloc();
+    String(const String & rhs):
+      size_(rhs.size_),
+      cap_(rhs.cap_),
+      data_(static_cast< char * >(malloc(cap_ * sizeof(char))))
+    {
+      if (data_ == nullptr) {
+        throw std::bad_alloc();
+      }
+
+      for (size_t i = 0; i < size_; i++) {
+        data_[i] = rhs.data_[i];
+      }
+    }
+
+    String & operator=(const String & rhs)
+    {
+      if (this == &rhs) {
+        return *this;
+      }
+
+      if (cap_ < rhs.cap_) {
+        char * temp = static_cast< char * >(malloc(rhs.cap_ * sizeof(char)));
+        if (temp == nullptr) {
+          throw std::bad_alloc();
+        }
+        free(data_);
+        data_ = temp;
+      }
+
+      size_ = rhs.size_;
+      cap_ = rhs.cap_;
+
+      for (size_t i = 0; i < size_; i++) {
+        data_[i] = rhs.data_[i];
+      }
+
+      return *this;
+    }
+
+    String(String && rhs) noexcept:
+      size_(rhs.size_),
+      cap_(rhs.cap_),
+      data_(rhs.data_)
+    {
+      rhs.data_ = nullptr;
+      rhs.cap_ = 0;
+      rhs.size_ = 0;
+    }
+
+    String & operator=(String && rhs) noexcept
+    {
+      if (this == &rhs) {
+        return *this;
+      }
+
+      free(data_);
+      data_ = rhs.data_;
+      size_ = rhs.size_;
+      cap_ = rhs.cap_;
+
+      rhs.data_ = nullptr;
+      rhs.size_ = 0;
+      rhs.cap_ = 0;
+      return *this;
+    }
+
+    void add(const size_t pos, const size_t size, const char * str)
+    {
+      char * temp = static_cast< char * >(malloc((cap_ + size) * sizeof(char)));
+      if (temp == nullptr) {
+        throw std::bad_alloc();
+      }
+
+      for (size_t i = 0; i < pos; i++) {
+        temp[i] = data_[i];
+      }
+      for (size_t i = 0; i < size; i++) {
+        temp[i + pos] = str[i];
+      }
+      for (size_t i = pos; i < size_; i++) {
+        temp[i + size] = data_[i];
+      }
+
       free(data_);
       data_ = temp;
+      cap_ += size;
+      size_ += size;
     }
 
-    size_ = rhs.size_;
-    cap_ = rhs.cap_;
+    String add(const size_t pos, const size_t size, const char * str) const
+    {
+      char * new_data_ = static_cast< char * >(malloc((cap_ + size) * sizeof(char)));
+      if (new_data_ == nullptr) {
+        throw std::bad_alloc();
+      }
 
-    for (size_t i = 0; i < size_; i++) {
-      data_[i] = rhs.data_[i];
+      for (size_t i = 0; i < pos; i++) {
+        new_data_[i] = data_[i];
+      }
+      for (size_t i = 0; i < size; i++) {
+        new_data_[i + pos] = str[i];
+      }
+      for (size_t i = pos; i < size_; i++) {
+        new_data_[i + size] = data_[i];
+      }
+
+      return String(size_ + size, cap_ + size, new_data_);
     }
 
-    return *this;
-  }
-
-  String(String && rhs) noexcept:
-    size_(rhs.size_), cap_(rhs.cap_), data_(rhs.data_)
-  {
-    rhs.data_ = nullptr;
-    rhs.cap_ = 0;
-    rhs.size_ = 0;
-  }
-
-  String & operator=(String && rhs) noexcept {
-    if (this == &rhs) return *this;
-
-    free(data_);
-    data_ = rhs.data_;
-    size_ = rhs.size_;
-    cap_  = rhs.cap_;
-
-    rhs.data_ = nullptr;
-    rhs.size_ = 0;
-    rhs.cap_  = 0;
-    return *this;
-  }
-
-  void add(const size_t pos, const size_t size, const char * str) {
-    char * temp = static_cast< char * >(malloc((cap_ + size) * sizeof(char)));
-    if (temp == nullptr) throw std::bad_alloc();
-
-    for (size_t i = 0; i < pos; i++) temp[i] = data_[i];
-    for (size_t i = 0; i < size; i++) temp[i + pos] = str[i];
-    for (size_t i = pos; i < size_; i++) temp[i + size] = data_[i];
-
-    free(data_);
-    data_ = temp;
-    cap_ += size;
-    size_ += size;
-  }
-
-  String add(const size_t pos, const size_t size, const char * str) const {
-    char * new_data_ = static_cast< char * >(malloc((cap_ + size) * sizeof(char)));
-    if (new_data_ == nullptr) throw std::bad_alloc();
-
-    for (size_t i = 0; i < pos; i++) new_data_[i] = data_[i];
-    for (size_t i = 0; i < size; i++) new_data_[i + pos] = str[i];
-    for (size_t i = pos; i < size_; i++) new_data_[i + size] = data_[i];
-
-    return String(size_ + size, cap_ + size, new_data_);
-  }
-
-  void remove(const size_t pos) noexcept {
-    for (size_t i = pos; i + 1 < size_; i++) {
-      data_[i] = data_[i + 1];
+    void remove(const size_t pos) noexcept
+    {
+      for (size_t i = pos; i + 1 < size_; i++) {
+        data_[i] = data_[i + 1];
+      }
+      size_--;
     }
-    size_--;
-  }
 
-  String remove(const size_t pos) const {
-    String new_str(*this);
-    new_str.remove(pos);
-    return new_str;
-  }
+    String remove(const size_t pos) const
+    {
+      String new_str(*this);
+      new_str.remove(pos);
+      return new_str;
+    }
 
-  char get(const size_t pos) const noexcept {
-    return data_[pos];
-  }
+    char get(const size_t pos) const noexcept
+    {
+      return data_[pos];
+    }
 
-  char & operator[](const size_t pos) noexcept { return data_[pos]; }
+    char & operator[](const size_t pos) noexcept
+    {
+      return data_[pos];
+    }
 
-  char * data() const noexcept { return data_; }
+    char * data() const noexcept
+    {
+      return data_;
+    }
 
-  size_t size() const noexcept { return size_; }
-  size_t cap() const noexcept { return cap_; }
+    size_t size() const noexcept
+    {
+      return size_;
+    }
+    size_t cap() const noexcept
+    {
+      return cap_;
+    }
 
-  friend std::istream & readStr(std::istream & input, String & str);
+    friend std::istream & readStr(std::istream & input, String & str);
 
-private:
-  size_t size_ = 0;
-  size_t cap_ = 0;
-  char * data_ = nullptr;
-};
-
+  private:
+    size_t size_ = 0;
+    size_t cap_ = 0;
+    char * data_ = nullptr;
+  };
+}
 #endif
