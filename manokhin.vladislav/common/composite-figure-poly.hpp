@@ -3,8 +3,10 @@
 #include "composite-figure.hpp"
 #include "shape.hpp"
 
-namespace manokhin {
-  class CompositeFigurePoly : public Shape {
+namespace manokhin
+{
+  class CompositeFigurePoly: public Shape
+  {
   public:
     CompositeFigurePoly(CompositeFigure composite);
 

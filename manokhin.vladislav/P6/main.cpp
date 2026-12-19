@@ -15,9 +15,9 @@ int main()
 {
   manokhin::CompositeFigure compos_figure;
   manokhin::point_t points[manokhin::POINTS_SIZE] = {{1, 1}, {2, 2}, {3, 5}, {6, 7}, {0, -1}};
-  manokhin::Shape * rect = nullptr;
-  manokhin::Shape * polygon = nullptr;
-  manokhin::Shape * regular = nullptr;
+  manokhin::Shape *rect = nullptr;
+  manokhin::Shape *polygon = nullptr;
+  manokhin::Shape *regular = nullptr;
 
   try {
     rect = new manokhin::Rectangle(manokhin::WIDTH, manokhin::HEIGHT, {1, 1});
@@ -47,8 +47,7 @@ int main()
   std::cout << '\n';
 
   double x = 0.0, y = 0.0, k = 0.0;
-  if (!(std::cin >> x >> y >> k))
-  {
+  if (!(std::cin >> x >> y >> k)) {
     std::cerr << "Bad input";
     delete rect;
     delete polygon;
@@ -60,9 +59,7 @@ int main()
 
   try {
     manokhin::isotropScale(data, p, k);
-  }
-  catch (const std::exception &e)
-  {
+  } catch (const std::exception &e) {
     std::cerr << e.what();
     delete rect;
     delete polygon;
