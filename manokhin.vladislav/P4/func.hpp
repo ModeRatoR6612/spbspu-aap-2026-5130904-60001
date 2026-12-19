@@ -5,10 +5,19 @@
 
 namespace manokhin {
   constexpr int COEFFICIENT = 2;
-  using isSepPs = bool(*)(char);
+  using isSepPs = bool (*)(char);
 
-  bool isSep(char const ch) {
+  bool isSep(char const ch)
+  {
     return ch == ' ' || ch == '\t';
+  }
+
+  void remove(const size_t size, String *&arr)
+  {
+    for (size_t i = 0; i < size; ++i) {
+      arr[i].~String();
+    }
+    free(arr);
   }
 
   char *extendStr(const char *str, size_t &size, const int k = COEFFICIENT)
@@ -23,13 +32,28 @@ namespace manokhin {
       new_str[i] = str[i];
     }
 
-    size += k;
+    size *= k;
     return new_str;
   }
 
-  String * extendArr(const String * arr[], size_t const size, const int k = COEFFICIENT) {
-    String * new_arr = static_cast< String * >(malloc((size * k) * sizeof(String)));
-    if (new_arr == nullptr) {}
+  String *extendArr(String *arr, size_t &cap, const int k = COEFFICIENT)
+  {
+    size_t size = cap;
+    if (cap == 0) {
+      cap = 1;
+    }
+
+    String *const new_arr = static_cast< String * >(malloc((cap * k) * sizeof(String)));
+    if (new_arr == nullptr) {
+      throw std::bad_alloc();
+    }
+
+    for (size_t i = 0; i < size; ++i) {
+      new (&new_arr[i]) String(std::move(arr[i]));
+    }
+
+    cap *= k;
+    return new_arr;
   }
 
   std::istream &readStr(std::istream &input, size_t &size, char *&str, size_t &cap)
@@ -48,13 +72,27 @@ namespace manokhin {
     return input;
   }
 
-  std::istream &readStr(std::istream &input, String * arr[], size_t const size, const isSepPs isSep)
+  std::istream &readStr(std::istream &input, String *&arr, size_t &size, size_t &cap, const isSepPs isSep)
   {
     char ch = 0;
+    bool firstWord = true ? cap == size : false;
 
     while (input >> ch && ch != '\n') {
-      if (isSep(ch)) {
+      if (isSep(ch) || firstWord) {
+        if (size >= cap) {
+          String *const new_arr = extendArr(arr, cap);
+          remove(size, arr);
+          arr = new_arr;
+        }
 
+        new (&arr[size++]) String();
+
+        if (firstWord) {
+          arr[size - 1].append(ch);
+          firstWord = false;
+        }
+      } else {
+        arr[size - 1].append(ch);
       }
     }
 

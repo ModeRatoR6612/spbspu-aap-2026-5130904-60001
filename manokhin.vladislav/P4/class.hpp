@@ -112,6 +112,11 @@ namespace manokhin {
       size_ += size;
     }
 
+    void append(const char ch)
+    {
+      add(size_, 1, &ch);
+    }
+
     String add(const size_t pos, const size_t size, const char * str) const
     {
       char * const new_data = static_cast< char * >(malloc((cap_ + size) * sizeof(char)));
@@ -171,7 +176,7 @@ namespace manokhin {
       return cap_;
     }
 
-    friend std::istream & readStr(std::istream & input, String & str);
+    std::istream & readStr(std::istream & input, String & str);
 
   private:
     size_t size_ = 0;
