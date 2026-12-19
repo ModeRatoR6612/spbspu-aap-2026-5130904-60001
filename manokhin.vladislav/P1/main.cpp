@@ -1,29 +1,26 @@
 #include <iostream>
+#include "grt_lss.hpp"
+#include "loc_min.hpp"
 
 int main()
 {
-  int prev = 0, a = 0, far = 0;
-  int loc_min = 0;
-  int grt_lss = 0;
+  int prev = 0, cur = 0, far = 0;
+  manokhin::LocMin loc_min;
+  manokhin::GrtLss grt_lss;
 
   while (std::cin >> far && far != 0) {
     if (prev == 0) {
       prev = far;
-      continue;
-    } else if (a == 0) {
-      a = far;
-      continue;
+    }
+    if (cur == 0) {
+      cur = far;
     }
 
-    if (a < prev && a < far) {
-      loc_min++;
-    }
-    if (a < prev && a > far) {
-      grt_lss++;
-    }
+    grt_lss(prev, cur, far);
+    loc_min(prev, cur, far);
 
-    prev = a;
-    a = far;
+    prev = cur;
+    cur = far;
   }
 
   if (std::cin.fail()) {
@@ -31,13 +28,13 @@ int main()
     return 1;
   }
 
-  if (prev == 0) {
-    std::cerr << "Too short sequence";
+  try {
+    std::cout << grt_lss() << '\n';
+    std::cout << loc_min() << '\n';
+  } catch (const std::logic_error & e) {
+    std::cerr << e.what() << '\n';
     return 2;
   }
-
-  std::cout << loc_min << '\n';
-  std::cout << grt_lss << '\n';
 
   return 0;
 }
